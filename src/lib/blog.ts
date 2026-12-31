@@ -9,10 +9,6 @@ export const introLines = [
   'Code is cheap.',
   'Less is more.',
   'Sleep more.\nStay healthy.',
-  // Tim Peters — https://peps.python.org/pep-0020/
-  'Simple is better\nthan complex.',
-  // William Shakespeare — https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/2/7/
-  'All the world’s\na stage.',
 ];
 export const description = `${author} 的个人博客`;
 export const href = (path = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path;
