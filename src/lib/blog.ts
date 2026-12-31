@@ -4,7 +4,13 @@ export const author = 'xrak';
 export const github = 'https://github.com/xianrenak';
 export const xHandle = 'xianrenak';
 export const xProfile = 'https://x.com/' + xHandle;
-export const intro = '喜欢写代码、做工具，也喜欢像素世界。';
+export const introLines = [
+  '喜欢写代码、做工具，也喜欢像素世界。',
+  '这里的雨，是一像素一像素下的。',
+  '在 Vim 里按下 Esc，输入法也跟着切了。',
+  '机器人做完饭，厨房谁收拾？',
+  '那一箱玩具，我一件都不记得。',
+];
 export const description = '记录开发笔记、个人项目和生活随笔。';
 export const href = (path = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path;
 export const postUrl = (id: string) => href('posts/' + id + '/');

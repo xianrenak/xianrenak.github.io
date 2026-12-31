@@ -1,5 +1,5 @@
 ---
-import { author, href, description, intro } from '../lib/blog';
+import { author, href, description, introLines } from '../lib/blog';
 ---
 <section class="hero">
   <img class="scene night" src={href('images/forge/city.png')} alt="" fetchpriority="high" />
@@ -9,10 +9,53 @@ import { author, href, description, intro } from '../lib/blog';
     <div class="welcome">
       <div class="greeting"><span aria-hidden="true">&gt;_</span> HELLO, WORLD!</div>
       <h1>{author}<span aria-hidden="true"></span></h1>
-      <p>{intro}<span>{description}</span></p>
+      <p>
+        <span class="intro">
+          <span class="typed" data-lines={JSON.stringify(introLines)} aria-hidden="true" hidden></span>
+          <span class="original">{introLines[0]}</span>
+        </span>
+        <span class="description">{description}</span>
+      </p>
     </div>
   </div>
 </section>
+<script>
+  const typed = document.querySelector<HTMLElement>('.typed[data-lines]')!;
+  const lines = (JSON.parse(typed.dataset.lines!) as string[]).map(line => Array.from(line));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let line = 0;
+  let length = 0;
+  let deleting = false;
+  let timer: number;
+
+  function tick() {
+    const chars = lines[line];
+    length += deleting ? -1 : 1;
+    typed.textContent = chars.slice(0, length).join('');
+    let delay = deleting ? 46 : 112;
+    if (length === chars.length) {
+      deleting = true;
+      delay = 2400;
+    } else if (length === 0) {
+      deleting = false;
+      line = (line + 1) % lines.length;
+      delay = 320;
+    } else if (!deleting && /[，、]/.test(chars[length - 1])) {
+      delay = 280;
+    }
+    timer = window.setTimeout(tick, delay);
+  }
+
+  function syncTyping() {
+    window.clearTimeout(timer);
+    typed.hidden = reducedMotion.matches;
+    if (!typed.hidden && !document.hidden) tick();
+  }
+
+  reducedMotion.addEventListener('change', syncTyping);
+  document.addEventListener('visibilitychange', syncTyping);
+  syncTyping();
+</script>
 <style>
   .hero {
     --sky: #020b10;
@@ -65,10 +108,22 @@ import { author, href, description, intro } from '../lib/blog';
   .greeting { display: flex; align-items: center; gap: 10px; color: var(--accent); font: 500 13px/1 var(--mono); letter-spacing: .13em; }
   .greeting span { font-size: 18px; font-weight: bold; letter-spacing: -.15em; margin-top: -3px; }
   h1 { margin: 6px 0 12px -2px; font: 700 clamp(46px, 4.6vw, 64px)/1.02 var(--display); letter-spacing: -.055em; }
-  h1 span { display: inline-block; width: .45em; height: .095em; margin-left: .09em; background: var(--accent); box-shadow: 0 0 18px #2cfed44a; animation: pulse 2s steps(2) infinite; }
-  @keyframes pulse { 65% { opacity: .45; } }
+  h1 span { display: inline-block; width: .45em; height: .095em; margin-left: .09em; background: var(--accent); box-shadow: 0 0 18px #2cfed44a; }
   p { margin: 0; color: var(--sub); font-size: 15px; line-height: 1.75; letter-spacing: .02em; }
-  p span { display: block; }
+  .intro { display: grid; }
+  .intro > span { grid-area: 1 / 1; }
+  .typed:not([hidden]) + .original { opacity: 0; user-select: none; }
+  .typed::after {
+    content: '';
+    display: inline-block;
+    width: .48em;
+    height: 1em;
+    margin: 0 -.6em 0 .12em;
+    vertical-align: -.13em;
+    background: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 60% { opacity: 0; } }
   @media(max-width: 840px) {
     .scene { right: -5%; mask-image: linear-gradient(90deg, transparent 16%, black 60%); }
     .hero::after {
@@ -88,7 +143,7 @@ import { author, href, description, intro } from '../lib/blog';
     .welcome { padding: 20px 0; }
     h1 { font-size: 40px; margin-bottom: 8px; }
     p { max-width: 10.6em; line-height: 1.6; }
-    p span { display: none; }
+    .description { display: none; }
   }
   @media(max-width: 410px) {
     p { font-size: 13px; }
