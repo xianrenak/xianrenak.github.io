@@ -6,12 +6,9 @@ export const xHandle = 'xianrenak';
 export const xProfile = 'https://x.com/' + xHandle;
 // Line breaks become spaces on wide screens.
 export const introLines = [
-  // Linus Torvalds — https://lkml.iu.edu/0008.3/0272.html
-  'Talk is cheap.\nShow me the code.',
-  // Dieter Rams — https://www.vitsoe.com/us/about/good-design
-  'Less, but better.',
-  // The Whole Earth Catalog — https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says
-  'Stay hungry.\nStay foolish.',
+  'Code is cheap.',
+  'Less is more.',
+  'Sleep more.\nStay healthy.',
   // Tim Peters — https://peps.python.org/pep-0020/
   'Simple is better\nthan complex.',
   // William Shakespeare — https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/2/7/
