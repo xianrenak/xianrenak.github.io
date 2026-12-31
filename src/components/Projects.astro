@@ -25,6 +25,9 @@ import Icon from './Icon.astro';
   h3 :global(svg) { color: var(--muted); }
   .project:hover :global(svg) { color: var(--accent); }
   p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+  @media(min-width: 741px) {
+    .project:only-child { display: grid; grid-template-columns: 40% 1fr; align-items: center; }
+  }
   @media(min-width: 741px) and (max-width: 1050px) {
     .projects { gap: 16px; }
     .details { padding: 14px; }

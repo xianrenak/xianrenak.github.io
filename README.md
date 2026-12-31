@@ -15,9 +15,9 @@ npm run dev
 
 ## 项目展示与隐私
 
-公开署名统一使用 `xrak`。GitHub 主页为 [xianrenak](https://github.com/xianrenak)，X 账号为 [@xianrenak](https://x.com/xianrenak)，个人 Pages 地址为 `https://xianrenak.github.io/`。精选项目只从该 GitHub 账号确认可公开展示的仓库中挑选。不展示本站自身或其源码仓库，不在页面中介绍建站过程。
+公开署名统一使用 `xrak`。GitHub 主页为 [xianrenak](https://github.com/xianrenak)，X 账号为 [@xianrenak](https://x.com/xianrenak)，个人 Pages 地址为 `https://xianrenak.github.io/`。项目只从该 GitHub 账号确认可公开展示的仓库中挑选。不展示本站自身或其源码仓库，不在页面中介绍建站过程。
 
-首页「精选项目」、全部项目和搜索索引共用 `src/lib/blog.ts` 中的 `projects` 清单。首页只展示带有 `featured: true` 的作品，目前仅有 WildType。只手动添加用户同意公开的作品，不从登录的 GitHub 账号自动导入仓库。私有来源的仓库、链接和统计信息不得出现在站点、文章、RSS 或预览截图中。
+首页只展示个人简介和最新文章，GitHub 主页链接放在全站页脚。项目页和搜索索引共用 `src/lib/blog.ts` 中的 `projects` 清单，目前只展示 `vim-im-auto-switch`。只手动添加用户同意公开的作品，不从登录的 GitHub 账号自动导入仓库。私有来源的仓库、链接和统计信息不得出现在站点、文章、RSS 或预览截图中。
 
 维护前请查阅本地的 `docs/private-projects.md`，其中列出用户指定的排除来源。该文件不随仓库发布。若本地没有这份文件，继续使用现有清单，不自动补充仓库。
 
