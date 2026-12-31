@@ -4,14 +4,20 @@ export const author = 'xrak';
 export const github = 'https://github.com/xianrenak';
 export const xHandle = 'xianrenak';
 export const xProfile = 'https://x.com/' + xHandle;
+// Line breaks become spaces on wide screens.
 export const introLines = [
-  '喜欢写代码、做工具，也喜欢像素世界。',
-  '这里的雨，是一像素一像素下的。',
-  '在 Vim 里按下 Esc，输入法也跟着切了。',
-  '机器人做完饭，厨房谁收拾？',
-  '那一箱玩具，我一件都不记得。',
+  // Linus Torvalds — https://lkml.iu.edu/0008.3/0272.html
+  'Talk is cheap.\nShow me the code.',
+  // Dieter Rams — https://www.vitsoe.com/us/about/good-design
+  'Less, but better.',
+  // The Whole Earth Catalog — https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says
+  'Stay hungry.\nStay foolish.',
+  // Tim Peters — https://peps.python.org/pep-0020/
+  'Simple is better\nthan complex.',
+  // William Shakespeare — https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/2/7/
+  'All the world’s\na stage.',
 ];
-export const description = '记录开发笔记、个人项目和生活随笔。';
+export const description = `${author} 的个人博客`;
 export const href = (path = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path;
 export const postUrl = (id: string) => href('posts/' + id + '/');
 const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
