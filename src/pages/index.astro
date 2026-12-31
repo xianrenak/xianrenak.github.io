@@ -2,28 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import PostList from '../components/PostList.astro';
-import Projects from '../components/Projects.astro';
 import Heading from '../components/Heading.astro';
 import { getPosts } from '../lib/blog';
 const posts = await getPosts();
 ---
 <Layout>
-  <Hero hasPosts={posts.length > 0}/>
-  <div class:list={['wrap columns', { 'projects-only': !posts.length }]}>
-    {posts.length > 0 && <section>
-      <Heading type="posts" home />
-      <PostList posts={posts.slice(0, 3)} />
-    </section>}
-    <section>
-      <Heading type="projects" home />
-      <Projects featured />
-    </section>
-  </div>
+  <Hero />
+  <section class="wrap narrow latest">
+    <Heading type="posts" home />
+    {posts.length ? <PostList posts={posts.slice(0, 3)} /> : <p>暂无文章。</p>}
+  </section>
 </Layout>
 <style>
-  .columns { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(320px,1fr); gap: clamp(36px,4.25vw,60px); margin-top: 40px; }
-  .projects-only { grid-template-columns: minmax(0,420px); justify-content: center; }
-  @media(max-width: 880px) {
-    .columns { grid-template-columns: minmax(0,1fr); margin-top: 36px; }
-  }
+  .latest { margin-top: clamp(24px, 2.5vw, 34px); }
 </style>

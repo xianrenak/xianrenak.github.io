@@ -1,13 +1,9 @@
 ---
 import { projects, href } from '../lib/blog';
 import Icon from './Icon.astro';
-interface Props { featured?: boolean }
-const visibleProjects = Astro.props.featured
-  ? projects.filter(project => 'featured' in project && project.featured)
-  : projects;
 ---
 <div class="projects">
-  {visibleProjects.map(project =>
+  {projects.map(project =>
     <a class="project" href={project.url} target="_blank" rel="noopener">
       <div class="art"><img src={href('images/' + project.cover)} alt="" width="228" height="76"/></div>
       <div class="details">

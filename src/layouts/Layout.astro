@@ -2,7 +2,7 @@
 import '@fontsource/chakra-petch/latin-700.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-import { author, description as defaultDescription, href, xHandle, xProfile } from '../lib/blog';
+import { author, description as defaultDescription, href, github, xHandle, xProfile } from '../lib/blog';
 import Icon from '../components/Icon.astro';
 import Search from '../components/Search.astro';
 
@@ -34,7 +34,7 @@ const current = Astro.url.pathname;
   <body>
     <header class="top">
       <div class="wrap top-inner">
-        <a class="brand" href={href()}><img src={href('mark.svg')} width="34" height="30" alt="" />{author}</a>
+        <a class="brand" href={href()} aria-label={author}><img src={href('mark.svg')} width="30" height="26" alt="" /><span>{author}</span></a>
         <nav aria-label="主导航">
           {nav.map(([path, label]) => (
             <a href={href(path)} aria-current={(path ? current.startsWith(href(path)) : current === href()) ? 'page' : undefined}>{label}</a>
@@ -50,6 +50,7 @@ const current = Astro.url.pathname;
     <footer class="wrap">
       <span>© {new Date().getFullYear()} {author}</span>
       <div class="footer-links">
+        <a href={github} rel="me noopener" target="_blank"><Icon name="github" size={17} />GitHub</a>
         <a href={xProfile} rel="me noopener" target="_blank" aria-label={'X @' + xHandle}><Icon name="x" size={15} />@{xHandle}</a>
         <a href={href('rss.xml')}><Icon name="rss" size={17} />RSS 订阅</a>
       </div>
