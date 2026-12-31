@@ -14,7 +14,7 @@ import Icon from './Icon.astro';
   )}
 </div>
 <style>
-  .projects { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .projects { display: grid; gap: 24px clamp(26px, 3.5vw, 52px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project { background: var(--card); border: 1px solid var(--edge); border-radius: 5px; overflow: hidden; transition: border-color .2s, transform .2s; }
   .project:hover { transform: translateY(-3px); border-color: var(--accent); }
   .art { overflow: hidden; background: #080d13; }
@@ -25,11 +25,7 @@ import Icon from './Icon.astro';
   h3 :global(svg) { color: var(--muted); }
   .project:hover :global(svg) { color: var(--accent); }
   p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
-  @media(min-width: 741px) {
-    .project:only-child { display: grid; grid-template-columns: 40% 1fr; align-items: center; }
-  }
   @media(min-width: 741px) and (max-width: 1050px) {
-    .projects { gap: 16px; }
     .details { padding: 14px; }
     h3 { font-size: 20px; }
   }
