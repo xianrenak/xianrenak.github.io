@@ -7,12 +7,12 @@ const posts = await getPosts();
 const tags = [...new Set(posts.flatMap(post => post.data.tags))];
 ---
 <Layout title="文章">
-  <section class="subpage narrow">
+  <section class="subpage">
     <Heading type="posts" />
     {tags.length > 0 && <div class="filters" role="group" aria-label="按标签筛选">
       {['全部', ...tags].map((tag, i) => <button data-filter={i ? tag : ''} aria-pressed={i === 0}>{tag}</button>)}
     </div>}
-    {posts.length > 0 ? <PostList posts={posts}/> : <p>暂无文章。</p>}
+    {posts.length > 0 ? <PostList posts={posts} columns /> : <p>暂无文章。</p>}
   </section>
 </Layout>
 <script>

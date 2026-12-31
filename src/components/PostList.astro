@@ -32,7 +32,7 @@ const { posts, columns = false } = Astro.props;
   @media (min-width: 741px) {
     .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(26px, 3.5vw, 52px); }
     .columns .post { gap: clamp(14px, 1.5vw, 20px); }
-    .columns .post:nth-child(2) { padding-top: 0; margin-top: 0; border-top: 0; }
+    .columns .post:nth-child(2 of :not([hidden])) { padding-top: 0; margin-top: 0; border-top: 0; }
     .columns img { width: 34%; aspect-ratio: 1.55; }
     .columns p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; }
     .columns .meta { font-size: 13px; gap: 8px; }
