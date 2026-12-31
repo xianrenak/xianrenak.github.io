@@ -8,7 +8,8 @@ export const intro = '喜欢写代码、做工具，也喜欢像素世界。';
 export const description = '记录开发笔记、个人项目和生活随笔。';
 export const href = (path = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path;
 export const postUrl = (id: string) => href('posts/' + id + '/');
-export const dateStr = (date: Date) => date.toISOString().slice(0, 10);
+const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
+export const dateStr = (date: Date) => calendar.format(date);
 export const getPosts = async () =>
   (await getCollection('posts', ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());

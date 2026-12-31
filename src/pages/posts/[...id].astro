@@ -16,7 +16,7 @@ const { title, date, summary, tags, cover, coverAlt } = post.data;
     <a class="more" href={href('posts/')}>← 全部文章</a>
     <h1>{title}</h1>
     <div class="meta">
-      <time datetime={dateStr(date)}><Icon name="calendar" size={16} />{dateStr(date)}</time>
+      <time datetime={date.toISOString()}><Icon name="calendar" size={16} />{dateStr(date)}</time>
       {tags.map(tag => <span class="tag" data-tag={tag}>{tag}</span>)}
     </div>
     <img class="cover" src={href('images/' + cover)} width="1280" height="640" alt={coverAlt} />

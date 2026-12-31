@@ -13,7 +13,7 @@ const { posts } = Astro.props;
         <h3>{title}</h3>
         <p>{summary}</p>
         <div class="meta">
-          <time datetime={dateStr(date)}><Icon name="calendar" size={16} />{dateStr(date)}</time>
+          <time datetime={date.toISOString()}><Icon name="calendar" size={16} />{dateStr(date)}</time>
           {tags.map(tag => <span class="tag" data-tag={tag}>{tag}</span>)}
         </div>
       </div>
