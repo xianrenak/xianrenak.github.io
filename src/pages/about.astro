@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { author, github, href, xHandle, xProfile } from '../lib/blog';
+---
+<Layout title="关于">
+  <section class="subpage reading">
+    <div class="heading"><h1>关于 {author}</h1></div>
+    <div class="prose">
+      <p>你好，我是 {author}。我写代码，也写文章。</p>
+      <p>我喜欢给日常写作做些小工具，也喜欢琢磨游戏里的像素画和交互细节。这里有我的<a href={href('posts/')}>开发笔记</a>和<a href={href('projects/')}>个人作品</a>。</p>
+      <img class="cover" src={href('images/forge/city.png')} width="384" height="128" alt="骑手在雨夜俯瞰霓虹都市"/>
+      <p>欢迎在 <a href={github} rel="me">GitHub</a> 和 <a href={xProfile} rel="me">X（@{xHandle}）</a> 上关注我，也可以通过 RSS 订阅新文章。</p>
+    </div>
+    <a class="btn primary" href={href('rss.xml')}><Icon name="rss" size={20}/>订阅文章</a>
+  </section>
+</Layout>

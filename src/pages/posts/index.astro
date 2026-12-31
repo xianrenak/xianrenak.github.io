@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import Heading from '../../components/Heading.astro';
+import { getPosts } from '../../lib/blog';
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap(post => post.data.tags))];
+---
+<Layout title="文章">
+  <section class="subpage narrow">
+    <Heading type="posts" />
+    {tags.length > 0 && <div class="filters" role="group" aria-label="按标签筛选">
+      {['全部', ...tags].map((tag, i) => <button data-filter={i ? tag : ''} aria-pressed={i === 0}>{tag}</button>)}
+    </div>}
+    {posts.length > 0 ? <PostList posts={posts}/> : <p>暂无文章。</p>}
+  </section>
+</Layout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const posts = document.querySelectorAll<HTMLElement>('[data-tags]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    posts.forEach(post => post.hidden = !!filter && !JSON.parse(post.dataset.tags!).includes(filter));
+  }));
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 32px; }
+  button { font-size: 15px; border: 1px solid var(--edge); border-radius: 4px; padding: 6px 14px; background: var(--card); }
+  button:hover { background: var(--hover); }
+  button[aria-pressed=true] { color: var(--paper); background: var(--accent); }
+</style>

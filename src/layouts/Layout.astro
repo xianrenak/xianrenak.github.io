@@ -1,0 +1,66 @@
+---
+import '@fontsource/chakra-petch/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/global.css';
+import { author, description as defaultDescription, href, xHandle, xProfile } from '../lib/blog';
+import Icon from '../components/Icon.astro';
+import Search from '../components/Search.astro';
+
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = defaultDescription, image = 'forge/share.png' } = Astro.props;
+const pageTitle = title ? title + ' · ' + author : author;
+const nav = [['', '首页'], ['posts/', '文章'], ['projects/', '项目'], ['about/', '关于']];
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href={href('mark.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={author} href={href('rss.xml')} />
+    <link rel="canonical" href={new URL(current, Astro.site)} />
+    <title>{pageTitle}</title>
+    <meta name="author" content={author} />
+    <meta name="twitter:creator" content={'@' + xHandle} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(href('images/' + image), Astro.site)} />
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href={href()}><img src={href('mark.svg')} width="34" height="30" alt="" />{author}</a>
+        <nav aria-label="主导航">
+          {nav.map(([path, label]) => (
+            <a href={href(path)} aria-current={(path ? current.startsWith(href(path)) : current === href()) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <div class="tools">
+          <button id="search-open" aria-label="搜索" aria-haspopup="dialog" title="搜索 (⌘ K)"><Icon name="search"/></button>
+          <button id="theme" aria-label="切换深浅色" title="切换深浅色"><Icon name="moon"/><Icon name="sun"/></button>
+        </div>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} {author}</span>
+      <div class="footer-links">
+        <a href={xProfile} rel="me noopener" target="_blank" aria-label={'X @' + xHandle}><Icon name="x" size={15} />@{xHandle}</a>
+        <a href={href('rss.xml')}><Icon name="rss" size={17} />RSS 订阅</a>
+      </div>
+    </footer>
+    <Search />
+    <script>
+      const root = document.documentElement;
+      document.querySelector('#theme')?.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

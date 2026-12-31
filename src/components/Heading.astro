@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { href } from '../lib/blog';
+interface Props { type: 'posts' | 'projects'; home?: boolean }
+const { type, home } = Astro.props;
+const Tag = home ? 'h2' : 'h1';
+const title = type === 'posts' ? '文章' : '项目';
+---
+<div class="heading">
+  <Tag>{home ? (type === 'posts' ? '最新文章' : '精选项目') : '全部' + title}</Tag>
+  {home && <a class="more" href={href(type + '/')} aria-label={'查看全部' + title}>查看全部 <Icon name="arrow" size={18}/></a>}
+</div>

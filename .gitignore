@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+.DS_Store
+.env*
+*.log
+
+# Local project privacy notes
+/docs/private-projects.md
+
+# Local Sprite Forge renders and route logs
+.forge-art/

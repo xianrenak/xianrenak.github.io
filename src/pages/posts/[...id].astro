@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import { getPosts, href, dateStr, postUrl } from '../../lib/blog';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, next: posts[i + 1] } }));
+}
+const { post, next } = Astro.props;
+const { Content } = await render(post);
+const { title, date, summary, tags, cover } = post.data;
+---
+<Layout title={title} description={summary} image={cover}>
+  <article class="subpage reading">
+    <a class="more" href={href('posts/')}>← 全部文章</a>
+    <h1>{title}</h1>
+    <div class="meta">
+      <time datetime={dateStr(date)}><Icon name="calendar" size={16} />{dateStr(date)}</time>
+      {tags.map(tag => <span class="tag" data-tag={tag}>{tag}</span>)}
+    </div>
+    <img class="cover" src={href('images/' + cover)} width="764" height="336" alt="" />
+    <div class="prose"><Content /></div>
+    {next && <a class="more next" href={postUrl(next.id)}>下一篇 · {next.data.title} <Icon name="arrow" size={17}/></a>}
+  </article>
+</Layout>
+<style>
+  h1 { margin: 24px 0 14px; font-size: clamp(25px, 4vw, 36px); }
+  .next { margin-top: 30px; }
+</style>
