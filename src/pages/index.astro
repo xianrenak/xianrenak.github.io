@@ -8,9 +8,9 @@ const posts = await getPosts();
 ---
 <Layout>
   <Hero />
-  <section class="wrap narrow latest">
+  <section class="wrap latest">
     <Heading type="posts" home />
-    {posts.length ? <PostList posts={posts.slice(0, 10)} /> : <p>暂无文章。</p>}
+    {posts.length ? <PostList posts={posts.slice(0, 10)} columns /> : <p>暂无文章。</p>}
   </section>
 </Layout>
 <style>
