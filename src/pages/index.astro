@@ -16,13 +16,13 @@ const posts = await getPosts();
     </section>}
     <section>
       <Heading type="projects" home />
-      <Projects limit={3}/>
+      <Projects featured />
     </section>
   </div>
 </Layout>
 <style>
   .columns { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(320px,1fr); gap: clamp(36px,4.25vw,60px); margin-top: 40px; }
-  .projects-only { grid-template-columns: minmax(0,1fr); }
+  .projects-only { grid-template-columns: minmax(0,420px); justify-content: center; }
   @media(max-width: 880px) {
     .columns { grid-template-columns: minmax(0,1fr); margin-top: 36px; }
   }

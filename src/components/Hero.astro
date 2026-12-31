@@ -41,13 +41,21 @@ const { hasPosts } = Astro.props;
     .rain::before, .rain::after {
       content: '';
       position: absolute;
-      inset: -320px 0 0;
+      inset: calc(-1 * var(--drop)) 0 0;
       background: url('../styles/rain.svg') repeat;
-      opacity: .25;
-      animation: fall .85s linear infinite;
+      background-size: auto var(--drop);
+      image-rendering: pixelated;
+      --drop: 384px;
+      opacity: .48;
+      animation: fall .88s steps(32) infinite;
     }
-    .rain::after { --drop: 200px; background-size: 240px 200px; opacity: .16; animation: fall .61s linear infinite; }
-    @keyframes fall { to { transform: translateY(var(--drop, 320px)); } }
+    .rain::after {
+      --drop: 256px;
+      background-position-x: 120px;
+      opacity: .24;
+      animation: fall .96s steps(32) infinite;
+    }
+    @keyframes fall { to { transform: translateY(var(--drop)); } }
   }
   .welcome { padding: 50px 0 54px; width: max-content; max-width: 100%; }
   .greeting { display: flex; align-items: center; gap: 13px; color: var(--accent); font: 500 15px/1 var(--mono); letter-spacing: .13em; }

@@ -1,3 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="376" height="320" viewBox="0 0 376 320" preserveAspectRatio="none">
-  <path stroke="#aeedf8" d="M12 88v14M30 254v10M55 139v18M78 23v8M100 294v20M112 185v11M139 92v14M166 206v15M182 130v7M199 15v14M213 270v25M233 72v8M247 199v15M266 34v13M290 102v19M308 284v8M321 240v14M343 162v17M367 38v22"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="128" viewBox="0 0 160 128" shape-rendering="crispEdges">
+  <defs>
+    <g id="drop">
+      <path fill="#7ac5e5" opacity=".45" d="M0 0h1v3H0z"/>
+      <path fill="#adebf7" d="M0 3h1v4H0z"/>
+      <path fill="#e1ffff" d="M0 7h1v2H0z"/>
+    </g>
+    <g id="short">
+      <path fill="#84cce7" opacity=".65" d="M0 0h1v3H0z"/>
+      <path fill="#cbf5ff" d="M0 3h1v2H0z"/>
+    </g>
+  </defs>
+  <use xlink:href="#short" x="4" y="33"/>
+  <use xlink:href="#drop" x="11" y="96"/>
+  <use xlink:href="#drop" x="24" y="54"/>
+  <use xlink:href="#short" x="28" y="5"/>
+  <use xlink:href="#drop" x="41" y="116"/>
+  <use xlink:href="#short" x="45" y="74"/>
+  <use xlink:href="#drop" x="57" y="26"/>
+  <use xlink:href="#short" x="68" y="84"/>
+  <use xlink:href="#short" x="77" y="49"/>
+  <use xlink:href="#drop" x="85" y="3"/>
+  <use xlink:href="#drop" x="92" y="105"/>
+  <use xlink:href="#short" x="102" y="23"/>
+  <use xlink:href="#drop" x="108" y="65"/>
+  <use xlink:href="#short" x="123" y="94"/>
+  <use xlink:href="#drop" x="128" y="39"/>
+  <use xlink:href="#short" x="137" y="115"/>
+  <use xlink:href="#drop" x="147" y="74"/>
+  <use xlink:href="#short" x="152" y="11"/>
 </svg>

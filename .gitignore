@@ -10,3 +10,6 @@ dist/
 
 # Local Sprite Forge renders and route logs
 .forge-art/
+/docs/artwork.md
+/docs/artwork-v*/
+/docs/sprite-forge/

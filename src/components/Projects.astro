@@ -1,10 +1,13 @@
 ---
 import { projects, href } from '../lib/blog';
 import Icon from './Icon.astro';
-const { limit = projects.length } = Astro.props;
+interface Props { featured?: boolean }
+const visibleProjects = Astro.props.featured
+  ? projects.filter(project => 'featured' in project && project.featured)
+  : projects;
 ---
 <div class="projects">
-  {projects.slice(0, limit).map(project =>
+  {visibleProjects.map(project =>
     <a class="project" href={project.url} target="_blank" rel="noopener">
       <div class="art"><img src={href('images/' + project.cover)} alt="" width="228" height="76"/></div>
       <div class="details">
@@ -28,7 +31,6 @@ const { limit = projects.length } = Astro.props;
   p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
   @media(min-width: 741px) and (max-width: 1050px) {
     .projects { gap: 16px; }
-    :global(.projects-only) .projects { grid-template-columns: repeat(3,minmax(0,1fr)); }
     .details { padding: 14px; }
     h3 { font-size: 20px; }
   }
