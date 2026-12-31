@@ -9,6 +9,7 @@ const posts = defineCollection({
     date: z.coerce.date(),
     summary: z.string(),
     cover: z.string().default('forge/city.png'),
+    coverAlt: z.string().default(''),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

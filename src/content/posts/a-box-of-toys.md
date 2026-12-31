@@ -2,7 +2,8 @@
 title: 那一箱我不记得的玩具
 date: 2027-01-01
 summary: 我记得有人端来一箱玩具，说是我小时候玩的。奇怪的是，里面的玩具，我一件都不记得。
-cover: forge/day.png
+cover: forge/toy-box.png
+coverAlt: 斜阳照进一只旧纸箱，里面装着红色玩具卡车、发条机器人、条纹球和积木。
 tags: [随笔, 童年]
 ---
 
