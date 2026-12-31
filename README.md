@@ -25,7 +25,7 @@ npm run dev
 
 - 在 `src/lib/blog.ts` 修改署名、简介与项目列表。
 - 在 `src/pages/about.astro` 修改关于页。
-- 文章由作者自行撰写，放在 `src/content/posts/`。不添加示例文章。发布第一篇后，首页会自动显示「最新文章」和「阅读文章」入口。
+- 文章由作者自行撰写，放在 `src/content/posts/`。不添加示例文章。首页「最新文章」最多展示十篇已发布的文章。
 - 封面放在 `public/images/`，推荐宽幅构图，主视觉居中。插画说明保存在本地的 `docs/artwork.md`，不随仓库发布。
 
 在 `src/content/posts/` 新建 `hello.md`，正文从第二条分隔线之后开始。

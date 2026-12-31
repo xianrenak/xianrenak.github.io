@@ -10,7 +10,7 @@ const posts = await getPosts();
   <Hero />
   <section class="wrap narrow latest">
     <Heading type="posts" home />
-    {posts.length ? <PostList posts={posts.slice(0, 3)} /> : <p>暂无文章。</p>}
+    {posts.length ? <PostList posts={posts.slice(0, 10)} /> : <p>暂无文章。</p>}
   </section>
 </Layout>
 <style>
